@@ -1,0 +1,22 @@
+{
+  "name": "kirill-diachenko-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "build:portable": "node scripts/build-static.mjs",
+    "preview": "astro preview",
+    "check:privacy": "node scripts/check-privacy.mjs",
+    "check:build": "node scripts/check-build.mjs",
+    "verify": "pnpm run check:privacy && pnpm run build && pnpm run check:privacy && pnpm run check:build"
+  },
+  "dependencies": {
+    "astro": "^7.5.1"
+  }
+}

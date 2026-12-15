@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import ProjectMeta from '../../components/ProjectMeta.astro';
+import Artwork from '../../components/Artwork.astro';
+import { projects, getNextProject, type Project } from '../../data/projects';
+
+export function getStaticPaths() {
+  return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+
+interface Props { project: Project }
+const { project } = Astro.props;
+const nextProject = getNextProject(project.slug);
+const description = project.summary[0];
+---
+
+<BaseLayout
+  title={`${project.title} — Kirill Diachenko`}
+  description={description}
+  canonicalPath={`/work/${project.slug}/`}
+>
+  <main class="page-shell page-shell--case">
+    <SiteHeader compact />
+    <article class="case">
+      <header class="case-hero" data-reveal>
+        <div class="case-hero__visual" style={`view-transition-name:project-${project.slug}`}>
+          <Artwork art={project.art} title={project.title} />
+        </div>
+        <ProjectMeta title={project.title} client={project.client} year={project.year} tags={project.tags} />
+      </header>
+
+      <section class="case-copy" aria-label="Project description" data-reveal>
+        {project.summary.map((paragraph) => <p>{paragraph}</p>)}
+        {project.draftCopy && import.meta.env.DEV && <small class="draft-note">Draft copy — review before publishing.</small>}
+      </section>
+
+      <section class="case-gallery" aria-label={`${project.title} gallery`}>
+        {project.media.map((item, index) => (
+          <figure data-reveal style={`--delay:${Math.min(index, 3) * 55}ms`}>
+            <img
+              src={item.src}
+              width={item.width}
+              height={item.height}
+              alt={item.alt}
+              loading={index === 0 ? 'eager' : 'lazy'}
+              decoding="async"
+            />
+          </figure>
+        ))}
+      </section>
+
+      <aside class="next-project" data-reveal>
+        <a class="next-project__link" href={`/work/${nextProject.slug}/`} aria-label={`Next case: ${nextProject.title}`}>
+          «{nextProject.title}» →
+        </a>
+      </aside>
+    </article>
+    <SiteFooter />
+  </main>
+</BaseLayout>

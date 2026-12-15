@@ -1,0 +1,20 @@
+---
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+---
+
+<header class:list={['site-header', { 'site-header--compact': compact }]}>
+  <a class="identity" href="/" aria-label="Kirill Diachenko — home">
+    <span class="avatar" aria-hidden="true">KD</span>
+    <span class="identity__title">Kirill Diachenko /<br />Digital Designer &amp; Art Director</span>
+  </a>
+  <nav class="socials" aria-label="Social links">
+    <a href="https://www.instagram.com/kirya_bltr/" rel="me">inst</a>
+    <span aria-hidden="true">/</span>
+    <a href="https://www.linkedin.com/in/kirill-dyachenko/" rel="me">linkedin</a>
+    <span aria-hidden="true">/</span>
+    <a href="mailto:bltrww@gmail.com">email</a>
+    <span aria-hidden="true">/</span>
+    <a href="https://t.me/kirill_dyachenko" rel="me">tg</a>
+  </nav>
+</header>

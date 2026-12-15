@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+---
+
+<BaseLayout title="Page not found — Kirill Diachenko" description="The requested page could not be found." canonicalPath="/404.html" noindex>
+  <main class="page-shell page-shell--error">
+    <SiteHeader compact />
+    <section class="error-state">
+      <p>404</p>
+      <h1>This page is not part of the portfolio.</h1>
+      <a href="/">Back to selected projects</a>
+    </section>
+    <SiteFooter />
+  </main>
+</BaseLayout>

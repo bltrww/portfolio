@@ -1,0 +1,21 @@
+---
+import type { Project } from '../data/projects';
+import Artwork from './Artwork.astro';
+
+interface Props { project: Project; index: number }
+const { project, index } = Astro.props;
+---
+
+<article class:list={['project-card', `project-card--${project.span}`]} data-reveal style={`--delay:${Math.min(index, 5) * 55}ms`}>
+  <a href={`/work/${project.slug}/`} aria-label={`View ${project.title}`}>
+    <div class="project-card__visual" style={`view-transition-name:project-${project.slug}`}>
+      <Artwork art={project.art} title={project.title} />
+    </div>
+    <div class="project-card__caption">
+      <h2>{project.cardTitle}, {project.year}</h2>
+      <ul class="tags tags--small" aria-label="Project disciplines">
+        {project.tags.map((tag) => <li>{tag}</li>)}
+      </ul>
+    </div>
+  </a>
+</article>

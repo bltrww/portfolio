@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { projects } from '../data/projects';
+---
+
+<BaseLayout>
+  <main class="page-shell page-shell--home">
+    <SiteHeader />
+    <section class="intro" aria-labelledby="intro-title">
+      <h1 id="intro-title" class="sr-only">Kirill Diachenko — Digital Designer and Art Director</h1>
+      <p>Design and art direction for products, brands, and communications. I build cohesive visual systems, helping launch new projects and strengthen existing ones.</p>
+      <p>I work as an external art director, embed with teams when needed, or take on freelance projects. When required, I assemble small project teams with the right specialists.</p>
+    </section>
+    <section class="project-grid" aria-label="Selected projects">
+      {projects.map((project, index) => <ProjectCard project={project} index={index} />)}
+    </section>
+    <SiteFooter />
+  </main>
+</BaseLayout>

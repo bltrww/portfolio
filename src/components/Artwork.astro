@@ -1,0 +1,23 @@
+---
+interface Props {
+  art: string;
+  title: string;
+  label?: string;
+  ratio?: string;
+  accent?: 'light' | 'dark' | 'color';
+}
+const { art, title, label, ratio = '16/9', accent = 'color' } = Astro.props;
+---
+
+<div
+  class:list={['artwork', `artwork--${art}`, `artwork--${accent}`]}
+  style={`--ratio:${ratio}`}
+  data-parallax
+>
+  <div class="artwork__field" aria-hidden="true">
+    <span class="artwork__orb artwork__orb--one"></span>
+    <span class="artwork__orb artwork__orb--two"></span>
+    <span class="artwork__line"></span>
+    <strong>{label || title}</strong>
+  </div>
+</div>

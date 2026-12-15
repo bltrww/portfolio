@@ -1,0 +1,20 @@
+---
+interface Props {
+  title: string;
+  client: string;
+  year: string;
+  tags: string[];
+}
+const { title, client, year, tags } = Astro.props;
+---
+
+<div class="project-meta">
+  <dl class="project-meta__facts">
+    <div><dt>Project</dt><dd>{title}</dd></div>
+    <div><dt>Client</dt><dd>{client}</dd></div>
+    <div><dt>Year</dt><dd>{year}</dd></div>
+  </dl>
+  <ul class="tags" aria-label="Project disciplines">
+    {tags.map((tag) => <li>{tag}</li>)}
+  </ul>
+</div>
