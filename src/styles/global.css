@@ -111,24 +111,33 @@ img { display: block; width: 100%; height: auto; }
 
 .project-grid {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: clamp(2.5rem, 5vw, 5.5rem) var(--gap);
+  grid-template-columns: repeat(100, minmax(0, 1fr));
+  row-gap: clamp(2.5rem, 5vw, 5.5rem);
 }
 .project-card--wide { grid-column: 1 / -1; }
-.project-card--large { grid-column: span 7; }
-.project-card--small { grid-column: span 5; }
+.project-card--large { grid-column: span 63; }
+.project-card--small { grid-column: span 37; }
 .project-card a { display: block; }
 .project-card__visual { transform-origin: center; overflow: hidden; }
 .project-card__visual picture { display: block; }
-.project-card__caption { padding-top: .65rem; }
-.project-card h2 { margin: 0 0 .55rem; font-size: 1rem; font-weight: 400; letter-spacing: -.015em; }
+.project-card--tech-community .project-card__visual { width: 95.97%; }
+.project-card--auto-day .project-card__visual { width: 98.94%; }
+.project-card--common-cause .project-card__visual { width: 94.8%; }
+.project-card--event-for-lawyers .project-card__visual { width: 91.17%; }
+.project-card--igromir .project-card__visual { width: 85.5%; }
+.project-card--delo-v-reklame { align-self: center; }
+.project-card--delo-v-reklame .project-card__visual { width: 96.57%; }
+.project-card__caption { padding-top: .5rem; }
+.project-card__title { display: flex; align-items: center; gap: 1rem; margin-bottom: .5rem; }
+.project-card__logo { flex: 0 0 auto; width: auto; height: 2.3125rem; }
+.project-card h2 { margin: 0; font-size: 1.5rem; line-height: 1.208333; font-weight: 400; letter-spacing: -.01em; }
 .project-card--feature .project-card__caption { display: none; }
 .project-card:hover .artwork { transform: translateY(-4px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
 
 .tags { list-style: none; padding: 0; margin: .75rem 0 0; display: flex; flex-wrap: wrap; gap: .45rem; }
-.tags li { padding: .35rem .7rem .4rem; border-radius: 999px; background: var(--muted); font-size: .875rem; line-height: 1; }
+.tags li { padding: .25rem 1rem .3rem; border-radius: 999px; background: var(--muted); font-size: 1.5rem; line-height: 1; }
 .tags--small { margin-top: 0; gap: .35rem; }
-.tags--small li { padding: .25rem .55rem .3rem; font-size: .75rem; }
+.tags--small li { font-size: 1.5rem; }
 
 .artwork {
   --rx: 0deg;
@@ -171,7 +180,7 @@ img { display: block; width: 100%; height: auto; }
 .case-hero__visual { margin-bottom: 1rem; }
 .case-hero__visual picture { display: block; }
 .project-meta { display: flex; flex-direction: column; align-items: flex-start; gap: .75rem; }
-.project-meta__facts { margin: 0; font-size: 1rem; }
+.project-meta__facts { margin: 0; font-size: 1.5rem; line-height: 1.208333; letter-spacing: -.01em; }
 .project-meta__facts div { display: grid; grid-template-columns: 5.2rem 1fr; }
 .project-meta__facts dt { color: #555; }
 .project-meta__facts dd { margin: 0; }
@@ -223,12 +232,21 @@ img { display: block; width: 100%; height: auto; }
   .intro p, .case-copy p { text-indent: 18%; }
   .project-grid { grid-template-columns: 1fr; gap: 3rem; }
   .project-card--wide, .project-card--large, .project-card--small { grid-column: 1; }
-  .project-card__visual { aspect-ratio: 1; border-radius: .5rem; }
+  .project-card__visual,
+  .project-card--tech-community .project-card__visual,
+  .project-card--auto-day .project-card__visual,
+  .project-card--common-cause .project-card__visual,
+  .project-card--event-for-lawyers .project-card__visual,
+  .project-card--igromir .project-card__visual,
+  .project-card--delo-v-reklame .project-card__visual { width: 100%; aspect-ratio: 1; border-radius: .5rem; }
+  .project-card--delo-v-reklame { align-self: auto; }
   .project-card__visual img { height: 100%; object-fit: cover; }
   .project-card__caption { display: flex; flex-direction: column; gap: .5rem; }
   .project-card__caption .tags { order: -1; }
   .project-card--feature .project-card__caption { display: flex; }
-  .project-card h2 { font-size: .9375rem; }
+  .project-card__title { gap: .5rem; margin-bottom: 0; }
+  .project-card__logo { height: 1.5rem; }
+  .project-card h2, .tags li, .tags--small li { font-size: 1rem; }
   .artwork { border-radius: 1rem; }
   .artwork__field { padding: 1.25rem; }
   .artwork__field strong { font-size: clamp(2.1rem, 14vw, 4rem); max-width: 92%; }
@@ -240,6 +258,7 @@ img { display: block; width: 100%; height: auto; }
   .case-hero__visual { aspect-ratio: 1; margin-bottom: 0; overflow: hidden; border-radius: .5rem; }
   .case-hero__visual img { height: 100%; object-fit: cover; }
   .project-meta { grid-template-columns: 1fr; align-items: start; }
+  .project-meta__facts { font-size: 1rem; line-height: 1.1875; letter-spacing: 0; }
   .project-meta__facts div { grid-template-columns: 4.5rem 1fr; }
   .case-copy { width: 100%; margin: 0; font-size: 1rem; line-height: 1.1875; letter-spacing: 0; }
   .case-gallery { gap: 1.25rem; }

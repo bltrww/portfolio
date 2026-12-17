@@ -17,9 +17,15 @@ const desktopCoverSizes: Record<string, [number, number]> = {
 };
 
 const [coverWidth, coverHeight] = desktopCoverSizes[project.slug];
+
+const logo = project.client.startsWith('Yandex')
+  ? { src: '/assets/portfolio/logo-yandex.svg', alt: 'Yandex' }
+  : project.slug === 'event-for-lawyers'
+    ? { src: '/assets/portfolio/logo-nda.svg', alt: 'NDA Bank' }
+    : null;
 ---
 
-<article class:list={['project-card', `project-card--${project.span}`, { 'project-card--feature': project.slug === 'yandex-kids-fest' }]} data-reveal style={`--delay:${Math.min(index, 5) * 55}ms`}>
+<article class:list={['project-card', `project-card--${project.span}`, `project-card--${project.slug}`, { 'project-card--feature': project.slug === 'yandex-kids-fest' }]} data-reveal style={`--delay:${Math.min(index, 5) * 55}ms`}>
   <a href={`/work/${project.slug}/`} aria-label={`View ${project.title}`}>
     <div class="project-card__visual" style={`view-transition-name:project-${project.slug}`}>
       <picture>
@@ -35,7 +41,10 @@ const [coverWidth, coverHeight] = desktopCoverSizes[project.slug];
       </picture>
     </div>
     <div class="project-card__caption">
-      <h2>{project.cardTitle}, {project.year}</h2>
+      <div class="project-card__title">
+        {logo && <img class="project-card__logo" src={logo.src} alt={logo.alt} loading="lazy" decoding="async" />}
+        <h2>{project.cardTitle}, {project.year}</h2>
+      </div>
       <ul class="tags tags--small" aria-label="Project disciplines">
         {project.tags.map((tag) => <li>{tag}</li>)}
       </ul>
