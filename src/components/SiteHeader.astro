@@ -5,7 +5,9 @@ const { compact = false } = Astro.props;
 
 <header class:list={['site-header', { 'site-header--compact': compact }]}>
   <a class="identity" href="/" aria-label="Kirill Diachenko — home">
-    <span class="avatar" aria-hidden="true">KD</span>
+    <span class="avatar" aria-hidden="true">
+      <img src="/assets/portfolio/avatar.png" width="186" height="218" alt="" />
+    </span>
     <span class="identity__title">Kirill Diachenko /<br />Digital Designer &amp; Art Director</span>
   </a>
   <nav class="socials" aria-label="Social links">

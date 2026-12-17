@@ -1,15 +1,38 @@
 ---
 import type { Project } from '../data/projects';
-import Artwork from './Artwork.astro';
 
 interface Props { project: Project; index: number }
 const { project, index } = Astro.props;
+
+const desktopCoverSizes: Record<string, [number, number]> = {
+  'yandex-kids-fest': [2688, 1438],
+  'tech-community': [952, 952],
+  'auto-day': [1678, 962],
+  'common-cause': [1608, 905],
+  'event-for-lawyers': [905, 905],
+  'igromir': [1450, 1568],
+  'delo-v-reklame': [958, 958],
+  'china-joy': [2688, 1238],
+  nova: [2688, 1512],
+};
+
+const [coverWidth, coverHeight] = desktopCoverSizes[project.slug];
 ---
 
-<article class:list={['project-card', `project-card--${project.span}`]} data-reveal style={`--delay:${Math.min(index, 5) * 55}ms`}>
+<article class:list={['project-card', `project-card--${project.span}`, { 'project-card--feature': project.slug === 'yandex-kids-fest' }]} data-reveal style={`--delay:${Math.min(index, 5) * 55}ms`}>
   <a href={`/work/${project.slug}/`} aria-label={`View ${project.title}`}>
     <div class="project-card__visual" style={`view-transition-name:project-${project.slug}`}>
-      <Artwork art={project.art} title={project.title} />
+      <picture>
+        <source media="(max-width: 760px)" srcset={`/assets/portfolio/mobile-${project.slug}.png`} />
+        <img
+          src={`/assets/portfolio/home-${project.slug}.png`}
+          width={coverWidth}
+          height={coverHeight}
+          alt={`${project.title} project cover`}
+          loading={index < 2 ? 'eager' : 'lazy'}
+          decoding="async"
+        />
+      </picture>
     </div>
     <div class="project-card__caption">
       <h2>{project.cardTitle}, {project.year}</h2>

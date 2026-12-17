@@ -3,7 +3,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import ProjectMeta from '../../components/ProjectMeta.astro';
-import Artwork from '../../components/Artwork.astro';
 import { projects, getNextProject, type Project } from '../../data/projects';
 
 export function getStaticPaths() {
@@ -26,7 +25,18 @@ const description = project.summary[0];
     <article class="case">
       <header class="case-hero" data-reveal>
         <div class="case-hero__visual" style={`view-transition-name:project-${project.slug}`}>
-          <Artwork art={project.art} title={project.title} />
+          <picture>
+            <source media="(max-width: 760px)" srcset={`/assets/portfolio/mobile-${project.slug}.png`} />
+            <img
+              src={`/assets/portfolio/case-${project.slug}.png`}
+              width="2688"
+              height={project.slug === 'yandex-kids-fest' ? '1515' : '1512'}
+              alt={`${project.title} project cover`}
+              loading="eager"
+              decoding="async"
+              fetchpriority="high"
+            />
+          </picture>
         </div>
         <ProjectMeta title={project.title} client={project.client} year={project.year} tags={project.tags} />
       </header>
