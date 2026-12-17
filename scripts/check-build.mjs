@@ -95,7 +95,7 @@ const caseSequence = [
 for (const [slug, nextTitle] of caseSequence) {
   const html = await readFile(join(dist, 'work', slug, 'index.html'), 'utf8');
   if (!html.includes(`aria-label="Next case: ${nextTitle}"`)) failures.push(`${slug}: next-case label is incorrect`);
-  if (!html.includes(`«${nextTitle}» →`)) failures.push(`${slug}: next-case line is missing`);
+  if (!html.includes(`${nextTitle} →`)) failures.push(`${slug}: next-case line is missing`);
 }
 
 if (failures.length) {
