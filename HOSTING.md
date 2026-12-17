@@ -2,7 +2,20 @@
 
 The project is a fully static Astro site. It needs no application server, database, API keys, or persistent runtime. Any static host that can build a private GitHub repository and publish `dist/` is sufficient.
 
-## Recommended setup: private GitHub + Cloudflare Pages
+## Current setup: GitHub Pages
+
+The public `bltrww/portfolio` repository deploys automatically from `main` through `.github/workflows/deploy-pages.yml`. The workflow checks out all Git LFS media, runs the full production verification, uploads `dist/`, and deploys it through the `github-pages` environment.
+
+GitHub Pages is configured for the custom domain `diachenko.io`. At the DNS provider, point the apex `@` to GitHub Pages using these four `A` records:
+
+- `185.199.108.153`
+- `185.199.109.153`
+- `185.199.110.153`
+- `185.199.111.153`
+
+Point `www` to `bltrww.github.io` with a `CNAME` record. Remove conflicting `A`, `AAAA`, `ALIAS`, `ANAME`, or forwarding records for `@` and conflicting `CNAME` records for `www` before enabling the new records.
+
+## Alternative setup: private GitHub + Cloudflare Pages
 
 Cloudflare Pages can connect directly to a private GitHub repository, build every push to `main`, create preview deployments for other branches and pull requests, and attach `diachenko.io` as a custom domain.
 

@@ -27,6 +27,8 @@ pnpm run build
 
 The generated `dist/` directory is the deployable static site. Run the complete pre-publication check with `pnpm run verify`; it checks privacy rules, rebuilds the site, validates links and required pages, and confirms the production domain. `pnpm run build:portable` remains available as a dependency-free fallback exporter, but it is not the production CI/CD path.
 
+Every push to `main` is automatically verified and published to GitHub Pages by `.github/workflows/deploy-pages.yml`. The production custom domain is `https://diachenko.io`.
+
 ## Repository layout
 
 - `src/`, `public/`, `scripts/`, configuration files, `package.json`, and `pnpm-lock.yaml` are source files and must be committed.
